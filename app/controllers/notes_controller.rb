@@ -20,9 +20,15 @@ class NotesController < ApplicationController
   def create
     @note = current_user.notes.build(note_params)
     if @note.save
-      redirect_to @note, notice: 'Note was successfully created.'
+      respond_to do |format|
+        format.html { redirect_to @note, notice: 'Note was successfully created.' }
+        format.json { render json: { success: true, redirect_url: note_path(@note) } }
+      end
     else
-      render :new, status: :unprocessable_entity
+      respond_to do |format|
+        format.html { render :new, status: :unprocessable_entity }
+        format.json { render json: { success: false, errors: @note.errors.full_messages }, status: :unprocessable_entity }
+      end
     end
   end
 
@@ -31,9 +37,15 @@ class NotesController < ApplicationController
 
   def update
     if @note.update(note_params)
-      redirect_to @note, notice: 'Note was successfully updated.'
+      respond_to do |format|
+        format.html { redirect_to @note, notice: 'Note was successfully updated.' }
+        format.json { render json: { success: true, redirect_url: note_path(@note) } }
+      end
     else
-      render :edit, status: :unprocessable_entity
+      respond_to do |format|
+        format.html { render :edit, status: :unprocessable_entity }
+        format.json { render json: { success: false, errors: @note.errors.full_messages }, status: :unprocessable_entity }
+      end
     end
   end
 
