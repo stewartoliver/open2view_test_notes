@@ -1,35 +1,40 @@
 <div class="page-container">
   <div class="page-header">
     <h1 class="page-title">Public Notes</h1>
+    <% if user_signed_in? %>
+      <div class="page-actions">
+        <%= link_to "New Note", new_note_path, class: "btn-secondary" %>
+      </div>
+    <% end %>
   </div>
 
   <div class="flex flex-col gap-6">
     <% @public_notes.each do |note| %>
       <div class="card">
         <div class="card-header">
-          <h2 class="text-xl font-semibold text-gray-900"><%= note.title %></h2>
-          <p class="text-sm text-gray-500">By <%= note.user.email %></p>
+          <h2 class="card-title"><%= note.title %></h2>
+          <p class="card-meta">By <%= note.user.email %></p>
         </div>
-        <div class="text-gray-600 mb-4">
+        <div class="card-content">
           <div class="markdown-content">
             <%= markdown_to_html(note.content) %>
           </div>
         </div>
-        <div class="flex justify-end">
-          <%= link_to "Open", note_path(note), class: "btn-primary whitespace-nowrap w-min" %>
+        <div class="card-actions-single">
+          <%= link_to "Open", note_path(note), class: "btn-primary-inline" %>
         </div>
       </div>
     <% end %>
   </div>
 
   <% if @public_notes.empty? %>
-    <div class="text-center py-12">
-      <h3 class="text-lg font-medium text-gray-900 mb-2">No public notes available</h3>
-      <p class="text-gray-500 mb-4">Be the first to share a note with the community</p>
+    <div class="empty-state">
+      <h3 class="empty-state-title">No public notes available</h3>
+      <p class="empty-state-description">Be the first to share a note with the community</p>
       <% if user_signed_in? %>
         <%= link_to "Create Note", new_note_path, class: "btn-primary inline-block w-auto px-6" %>
       <% else %>
-        <div class="space-x-4">
+        <div class="empty-state-actions">
           <%= link_to "Sign up", new_user_registration_path, class: "btn-primary inline-block w-auto px-6" %>
           <%= link_to "Sign in", new_user_session_path, class: "btn-secondary inline-block w-auto px-6" %>
         </div>

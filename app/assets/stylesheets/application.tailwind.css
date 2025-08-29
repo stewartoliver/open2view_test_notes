@@ -29,16 +29,45 @@
         @apply w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-sky-600 hover:bg-sky-700 focus:outline-none focus:ring-0 focus:ring-offset-0;
     }
 
+    .btn-primary-inline {
+        @apply inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-sky-600 hover:bg-sky-700 focus:outline-none focus:ring-0 focus:ring-offset-0 whitespace-nowrap;
+    }
+
     .btn-secondary {
         @apply inline-flex items-center px-4 py-2 bg-sky-50 border border-sky-500 rounded-md shadow-sm text-sm font-medium text-sky-700 hover:bg-sky-100 focus:outline-none focus:ring-0 focus:ring-offset-0;
+    }
+
+    .btn-secondary-inline {
+        @apply inline-flex items-center px-4 py-2 bg-sky-50 border border-sky-500 rounded-md shadow-sm text-sm font-medium text-sky-700 hover:bg-sky-100 focus:outline-none focus:ring-0 focus:ring-offset-0 whitespace-nowrap;
     }
 
     .btn-danger {
         @apply inline-flex items-center px-4 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-0 focus:ring-offset-0;
     }
 
+    .btn-danger-inline {
+        @apply inline-flex items-center px-4 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-0 focus:ring-offset-0 whitespace-nowrap;
+    }
+
     .btn-link {
         @apply font-medium text-sky-600 hover:text-sky-500;
+    }
+
+    /* Navigation */
+    .nav-link {
+        @apply px-4 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-sky-700 hover:bg-sky-50 transition-colors;
+    }
+
+    .nav-link-active {
+        @apply text-sky-700 bg-sky-50 border border-sky-200;
+    }
+
+    .nav-link-signup {
+        @apply px-4 py-2 rounded-md text-sm font-medium text-sky-600 hover:text-sky-800 hover:bg-sky-50 transition-colors;
+    }
+
+    .nav-link-signout {
+        @apply px-4 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-red-700 hover:bg-red-50 transition-colors hover:cursor-pointer;
     }
 
     /* Cards */
@@ -48,6 +77,43 @@
 
     .card-header {
         @apply border-b border-gray-200 pb-4 mb-4;
+    }
+
+    .card-title {
+        @apply text-xl font-semibold text-gray-900;
+    }
+
+    .card-meta {
+        @apply text-sm text-gray-500 mt-2;
+    }
+
+    .card-content {
+        @apply text-gray-600 mb-4;
+    }
+
+    .card-actions {
+        @apply flex justify-end gap-2;
+    }
+
+    .card-actions-single {
+        @apply flex justify-end;
+    }
+
+    /* Status Badges */
+    .badge-public {
+        @apply inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800;
+    }
+
+    .badge-private {
+        @apply inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-800;
+    }
+
+    .badge-container {
+        @apply flex items-center space-x-2 mt-2;
+    }
+
+    .badge-time {
+        @apply text-xs text-gray-500;
     }
 
     /* Layout */
@@ -61,6 +127,27 @@
 
     .page-title {
         @apply text-3xl font-bold text-gray-900;
+    }
+
+    .page-actions {
+        @apply flex space-x-3;
+    }
+
+    /* Empty States */
+    .empty-state {
+        @apply text-center py-12;
+    }
+
+    .empty-state-title {
+        @apply text-lg font-medium text-gray-900 mb-2;
+    }
+
+    .empty-state-description {
+        @apply text-gray-500 mb-4;
+    }
+
+    .empty-state-actions {
+        @apply space-x-4;
     }
 
     /* Alerts */
@@ -159,5 +246,30 @@
 
     .markdown-content td {
         @apply border border-gray-300 px-3 py-2 text-gray-700;
+    }
+
+    /* Text Utilities */
+    .text-heading-large {
+        @apply mt-6 text-center text-3xl font-extrabold text-gray-900;
+    }
+
+    .text-heading-medium {
+        @apply text-lg font-medium text-gray-900 mb-4;
+    }
+
+    .text-body-large {
+        @apply mt-2 text-center text-sm text-gray-600;
+    }
+
+    .text-body-medium {
+        @apply text-sm text-gray-500;
+    }
+
+    .text-body-small {
+        @apply text-sm text-red-700 mb-3;
+    }
+
+    .text-markdown {
+        @apply text-gray-700 leading-relaxed;
     }
 }

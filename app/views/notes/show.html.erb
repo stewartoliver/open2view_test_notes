@@ -1,7 +1,7 @@
 <div class="page-container">
   <div class="page-header">
     <h1 class="page-title"><%= @note.title %></h1>
-    <div class="flex space-x-3">
+    <div class="page-actions">
       <%= link_to "Back to Notes", user_signed_in? ? my_notes_path : root_path, class: "btn-link" %>
     </div>
   </div>
@@ -11,30 +11,26 @@
       <div class="card-header">
         <div class="flex justify-between items-start">
           <div>
-            <h2 class="text-2xl font-semibold text-gray-900"><%= @note.title %></h2>
-            <p class="text-sm text-gray-500 mt-1">
+            <h2 class="card-title"><%= @note.title %></h2>
+            <p class="card-meta">
               Created <%= time_ago_in_words(@note.created_at) %> ago
               <% if @note.public? %>
-                <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800 ml-2">
-                  Public
-                </span>
+                <span class="badge-public ml-2">Public</span>
               <% else %>
-                <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-800 ml-2">
-                  Private
-                </span>
+                <span class="badge-private ml-2">Private</span>
               <% end %>
             </p>
             <% if @note.public? %>
-              <p class="text-sm text-gray-500 mt-1">By <%= @note.user.email %></p>
+              <p class="card-meta">By <%= @note.user.email %></p>
             <% end %>
           </div>
-          <div class="flex gap-2">
-              <% if user_signed_in? && @note.user == current_user %>
-                <%= link_to "Edit", edit_note_path(@note), class: "btn-secondary" %>
+          <div class="card-actions">
+            <% if user_signed_in? && @note.user == current_user %>
+              <%= link_to "Edit", edit_note_path(@note), class: "btn-secondary-inline" %>
             <% end %>
-          <% if user_signed_in? && @note.user == current_user %>
-            <%= link_to "Delete", note_path(@note), method: :delete, data: { confirm: "Are you sure you want to delete this note?" }, class: "btn-danger" %>
-          <% end %>
+            <% if user_signed_in? && @note.user == current_user %>
+              <%= link_to "Delete", note_path(@note), method: :delete, data: { confirm: "Are you sure you want to delete this note?" }, class: "btn-danger-inline" %>
+            <% end %>
           </div>
         </div>
       </div>
