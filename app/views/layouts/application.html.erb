@@ -22,7 +22,8 @@
     <%= javascript_include_tag "application", "data-turbo-track": "reload", type: "module" %>
   </head>
 
-  <body>
+  <body class="bg-sky-50">
+    <%= render "shared/nav" %>
     <%= render "shared/alert" %>
     <%= yield %>
   </body>

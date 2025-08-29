@@ -1,0 +1,19 @@
+<nav class="bg-sky-100">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between h-16">
+      <div class="flex items-center">
+        <%= link_to "Notes", root_path, class: "text-xl font-bold text-sky-700 hover:text-sky-900 transition-colors #{current_page?(root_path) ? 'text-sky-900' : ''}" %>
+      </div>
+
+      <div class="flex items-center">
+        <% if user_signed_in? %>
+          <%= link_to "My Notes", my_notes_path, class: "h-16 px-4 inline-flex items-center text-sky-700 hover:text-sky-900 hover:bg-sky-200 transition-colors #{current_page?(my_notes_path) ? 'text-sky-900 font-semibold bg-sky-200' : ''}" %>
+          <%= button_to "Sign out", destroy_user_session_path, method: :delete, class: "h-16 px-4 inline-flex items-center text-sky-700 hover:text-sky-900 hover:bg-sky-200 transition-colors hover:cursor-pointer" %>
+        <% else %>
+          <%= link_to "Sign in", new_user_session_path, class: "h-16 px-4 inline-flex items-center text-sky-700 hover:text-sky-900 hover:bg-sky-200 transition-colors" %>
+          <%= link_to "Sign up", new_user_registration_path, class: "h-16 px-4 inline-flex items-center text-sky-700 hover:text-sky-900 hover:bg-sky-200 transition-colors font-medium" %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</nav>
